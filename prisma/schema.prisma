@@ -1,0 +1,41 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "./generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum status {
+  draft
+  published
+}
+
+model AcademicService {
+  id                    String      @id @default(uuid())
+  title                 String
+  description           String
+  responsibile_person   String
+  service_category      String
+  service_year          String
+  status                status
+  created_at            DateTime    @default(now())
+  updated_at            DateTime    @updatedAt
+  deleted_at            DateTime?
+
+  serviceCategory       ServiceCategory @relation(fields: [service_category], references: [id])
+}
+
+model ServiceCategory {
+  id                    String      @id @default(uuid())
+  name                  String
+  description           String
+
+  academic_services      AcademicService[]
+}
